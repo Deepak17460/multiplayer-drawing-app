@@ -1,0 +1,440 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #667eea;
+    --secondary-color: #764ba2;
+    --success-color: #48bb78;
+    --danger-color: #f56565;
+    --warning-color: #ed8936;
+    --dark-bg: #1a202c;
+    --light-bg: #f7fafc;
+    --card-bg: #ffffff;
+    --text-primary: #2d3748;
+    --text-secondary: #718096;
+    --border-color: #e2e8f0;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #3b5998;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 50px, rgba(255,255,255,.05) 50px, rgba(255,255,255,.05) 100px),
+        repeating-linear-gradient(-45deg, transparent, transparent 50px, rgba(0,0,0,.05) 50px, rgba(0,0,0,.05) 100px);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #2c3e50;
+}
+
+/* Simple Header (Skribbl.io style) */
+.main-header {
+    background: white;
+    padding: 16px 32px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e1e8ed;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 2rem;
+}
+
+.brand-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #5865F2;
+    letter-spacing: -0.5px;
+}
+
+.header-tagline {
+    color: #7289da;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Hero Section (Skribbl.io style - clean and simple) */
+.hero {
+    text-align: center;
+    padding: 0;
+    background: transparent;
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    color: #2c3e50;
+    margin-bottom: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #7f8c8d;
+    margin-bottom: 32px;
+    font-weight: 400;
+}
+
+/* Card Styles (Skribbl.io style) */
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    max-width: 580px;
+}
+
+.welcome-card {
+    text-align: left;
+    background: white;
+}
+
+.welcome-card h2 {
+    color: #2c3e50;
+    margin-bottom: 16px;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.welcome-card p {
+    color: #7f8c8d;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.welcome-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.welcome-card li {
+    padding: 10px 0;
+    font-size: 0.95rem;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f7f9fa;
+}
+
+.welcome-card li:last-child {
+    border-bottom: none;
+}
+
+.welcome-card strong {
+    color: #5865F2;
+    font-weight: 600;
+}
+
+/* Input Styles (Skribbl.io style) */
+.username-input {
+    max-width: 580px;
+    margin: 24px auto;
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 2px solid #dfe6e9;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #5865F2;
+    box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.1);
+}
+
+/* Button Styles (Skribbl.io style) */
+.btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    margin: 6px 0;
+    font-family: inherit;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background: #5865F2;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #4752C4;
+}
+
+.btn-success {
+    background: #57F287;
+    color: #2c3e50;
+}
+
+.btn-success:hover {
+    background: #3BA55D;
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #e53e3e;
+}
+
+.btn-secondary {
+    background: var(--text-secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #4a5568;
+}
+
+.btn-lg {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+}
+
+/* Main Menu (Skribbl.io style) */
+.main-menu {
+    max-width: 580px;
+    margin: 24px auto;
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Modal Styles (Skribbl.io style) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    min-width: 420px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.4rem;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-buttons .btn {
+    flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 95%;
+        padding: 30px 15px;
+    }
+    
+    .card, .username-input, .main-menu {
+        max-width: 100%;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 12px 20px;
+    }
+    
+    .brand-name {
+        font-size: 1.4rem;
+    }
+    
+    .header-tagline {
+        font-size: 0.85rem;
+    }
+    
+    .container {
+        padding: 20px 10px;
+    }
+    
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .card, .username-input, .main-menu {
+        margin: 15px 10px;
+        padding: 20px;
+        border-radius: 6px;
+    }
+    
+    .welcome-card h2 {
+        font-size: 1.1rem;
+    }
+    
+    .welcome-card p, .welcome-card li {
+        font-size: 0.9rem;
+    }
+    
+    input[type="text"] {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.95rem;
+    }
+    
+    .btn-lg {
+        padding: 13px 32px;
+        font-size: 1.05rem;
+    }
+    
+    .modal-content {
+        min-width: 90%;
+        max-width: 400px;
+        margin: 0 5%;
+        padding: 24px;
+    }
+    
+    .modal-content h3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 15px;
+    }
+    
+    .brand-icon {
+        font-size: 1.5rem;
+    }
+    
+    .brand-name {
+        font-size: 1.2rem;
+    }
+    
+    .header-tagline {
+        font-size: 0.75rem;
+    }
+    
+    .hero-title {
+        font-size: 1.6rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .card, .username-input, .main-menu {
+        padding: 16px;
+        margin: 10px 5px;
+    }
+    
+    .btn {
+        padding: 11px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .modal-content {
+        min-width: 95%;
+        padding: 20px;
+    }
+    
+    .modal-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .username-input, .main-menu {
+    animation: fadeIn 0.5s ease-out;
+}
+

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Room</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/room.css">
+</head>
+<body>
+    <div class="room-container">
+        <!-- Professional Header (Skribbl.io style) -->
+        <header class="game-header-top">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">🎨</span>
+                    <span class="logo-text">DrawPlay</span>
+                </div>
+                <div class="room-info-header">
+                    <h1 id="roomName" class="room-title">Game Room</h1>
+                    <div class="room-meta">
+                        <div class="room-code-container">
+                            <span id="roomId" class="room-code"></span>
+                            <button id="copyRoomIdBtn" class="copy-btn" title="Copy Room ID">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                            <button id="shareUrlBtn" class="share-btn" title="Copy Join Link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="separator">•</span>
+                        <span id="playerCount" class="player-count-header">0</span> players
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="leaveRoomBtn" class="btn-leave">
+                    <span class="leave-icon">←</span>
+                    Leave Room
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="room-content">
+            <!-- Left Sidebar - Players -->
+            <div class="players-sidebar">
+                <h3>Players (<span id="playerCount">0</span>)</h3>
+                <div id="playersList" class="players-list"></div>
+            </div>
+            
+            <!-- Center - Game Area -->
+            <div class="game-area">
+                <!-- Waiting Screen -->
+                <div id="waitingScreen" class="waiting-screen">
+                    <h2>🎮 Waiting Room</h2>
+                    <p>Waiting for host to start the game...</p>
+                    <div id="hostControls" style="display: none;">
+                        <p>You are the host! Start when ready.</p>
+                        <button id="startGameBtn" class="btn btn-success btn-lg">Start Drawing Game</button>
+                    </div>
+                </div>
+                
+                <!-- Game Screen -->
+                <div id="gameScreen" style="display: none;">
+                    <div class="game-header">
+                        <div class="round-info">
+                            <span id="roundInfo">Round 1/3</span>
+                        </div>
+                        <div class="word-display">
+                            <div class="word-label">GUESS THIS</div>
+                            <h3 id="wordDisplay">_ _ _ _ _</h3>
+                        </div>
+                        <div class="timer">
+                            <span id="timer">60s</span>
+                        </div>
+                    </div>
+                    
+                    <div class="canvas-container">
+                        <canvas id="gameCanvas" width="800" height="600"></canvas>
+                        
+                        <!-- Drawing Tools (Skribbl.io style) -->
+                        <div id="drawingTools" class="drawing-tools">
+                            <div class="tools-container">
+                                <!-- Left Section: Colors -->
+                                <div class="color-palette">
+                                    <button class="color-btn active" data-color="#000000" style="background: #000000;" title="Black"></button>
+                                    <button class="color-btn" data-color="#FFFFFF" style="background: #FFFFFF; border: 2px solid #ddd;" title="White"></button>
+                                    <button class="color-btn" data-color="#C0C0C0" style="background: #C0C0C0;" title="Gray"></button>
+                                    <button class="color-btn" data-color="#808080" style="background: #808080;" title="Dark Gray"></button>
+                                    <button class="color-btn" data-color="#800000" style="background: #800000;" title="Maroon"></button>
+                                    <button class="color-btn" data-color="#FF0000" style="background: #FF0000;" title="Red"></button>
+                                    <button class="color-btn" data-color="#FFA500" style="background: #FFA500;" title="Orange"></button>
+                                    <button class="color-btn" data-color="#FFFF00" style="background: #FFFF00;" title="Yellow"></button>
+                                    <button class="color-btn" data-color="#00FF00" style="background: #00FF00;" title="Lime"></button>
+                                    <button class="color-btn" data-color="#008000" style="background: #008000;" title="Green"></button>
+                                    <button class="color-btn" data-color="#00FFFF" style="background: #00FFFF;" title="Cyan"></button>
+                                    <button class="color-btn" data-color="#0000FF" style="background: #0000FF;" title="Blue"></button>
+                                    <button class="color-btn" data-color="#000080" style="background: #000080;" title="Navy"></button>
+                                    <button class="color-btn" data-color="#800080" style="background: #800080;" title="Purple"></button>
+                                    <button class="color-btn" data-color="#FF00FF" style="background: #FF00FF;" title="Magenta"></button>
+                                    <button class="color-btn" data-color="#FFC0CB" style="background: #FFC0CB;" title="Pink"></button>
+                                    <button class="color-btn" data-color="#A52A2A" style="background: #A52A2A;" title="Brown"></button>
+                                    <button class="color-btn" data-color="#D2691E" style="background: #D2691E;" title="Chocolate"></button>
+                                </div>
+                                
+                                <!-- Center Section: Brush Sizes -->
+                                <div class="brush-sizes">
+                                    <div class="brush-label">Brush Size</div>
+                                    <div class="brush-options">
+                                        <button class="brush-size-btn" data-size="2" title="2px">
+                                            <div class="brush-preview" style="width: 2px; height: 2px;"></div>
+                                        </button>
+                                        <button class="brush-size-btn active" data-size="5" title="5px">
+                                            <div class="brush-preview" style="width: 5px; height: 5px;"></div>
+                                        </button>
+                                        <button class="brush-size-btn" data-size="10" title="10px">
+                                            <div class="brush-preview" style="width: 10px; height: 10px;"></div>
+                                        </button>
+                                        <button class="brush-size-btn" data-size="15" title="15px">
+                                            <div class="brush-preview" style="width: 15px; height: 15px;"></div>
+                                        </button>
+                                        <button class="brush-size-btn" data-size="20" title="20px">
+                                            <div class="brush-preview" style="width: 20px; height: 20px;"></div>
+                                        </button>
+                                        <button class="brush-size-btn" data-size="30" title="30px">
+                                            <div class="brush-preview" style="width: 30px; height: 30px;"></div>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Right Section: Tool Buttons -->
+                                <div class="tool-actions">
+                                    <button id="eraserBtn" class="action-btn" title="Eraser">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M16.24 3.56l4.95 4.94c.78.79.78 2.05 0 2.84L12 20.53a4.008 4.008 0 0 1-5.66 0L2.81 17c-.78-.79-.78-2.05 0-2.84l10.6-10.6c.79-.78 2.05-.78 2.83 0M4.22 15.58l3.54 3.53c.78.79 2.04.79 2.83 0l3.53-3.53l-4.95-4.95l-4.95 4.95z"/>
+                                        </svg>
+                                    </button>
+                                    <button id="undoBtn" class="action-btn" title="Undo">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z"/>
+                                        </svg>
+                                    </button>
+                                    <button id="clearCanvasBtn" class="action-btn" title="Clear Canvas">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Word Choice Modal (Skribbl.io style) -->
+                <div id="wordChoiceBackdrop" class="modal-backdrop" style="display: none;"></div>
+                <div id="wordChoiceModal" class="word-choice-modal" style="display: none;">
+                    <h2>🎨 Choose a word to draw:</h2>
+                    <div id="wordChoiceButtons" class="word-choice-buttons"></div>
+                </div>
+                
+                <!-- Results Screen -->
+                <div id="resultsScreen" class="results-screen" style="display: none;">
+                    <h2>🏆 Game Results</h2>
+                    <div id="finalScoreboard" class="scoreboard"></div>
+                    <p class="next-game-info">Returning to lobby in <span id="countdown">10</span> seconds...</p>
+                </div>
+            </div>
+            
+            <!-- Right Sidebar - Chat -->
+            <div class="chat-sidebar">
+                <h3>Chat & Guesses</h3>
+                <div id="chatMessages" class="chat-messages"></div>
+                <div class="chat-input-container">
+                    <input type="text" id="chatInput" placeholder="Type your guess or message..." maxlength="100">
+                    <button id="sendChatBtn" class="btn btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/room.js"></script>
+</body>
+</html>
+

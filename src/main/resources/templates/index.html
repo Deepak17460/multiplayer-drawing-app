@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MultiPlayer Game Platform</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Professional Header -->
+        <header class="main-header">
+            <div class="header-brand">
+                <span class="brand-icon">🎨</span>
+                <span class="brand-name">DrawPlay</span>
+            </div>
+            <div class="header-tagline">Draw, Guess & Win!</div>
+        </header>
+        
+        <div class="hero">
+            <h1 class="hero-title">Join the Fun!</h1>
+            <p class="hero-subtitle">Play drawing games with friends online</p>
+            
+            <div class="card welcome-card">
+                <h2>Welcome!</h2>
+                <p>Join or create a game room and play multiple games together:</p>
+                <ul>
+                    <li>🎨 <strong>Drawing Game</strong> - Skribbl-style fun!</li>
+                    <li>🧠 <strong>Trivia</strong> - Coming soon!</li>
+                    <li>🗳️ <strong>Voting Games</strong> - Coming soon!</li>
+                    <li>⌨️ <strong>Word Race</strong> - Coming soon!</li>
+                </ul>
+            </div>
+            
+            <div class="username-input">
+                <input type="text" id="usernameInput" placeholder="Enter your username" maxlength="20">
+                <button id="setUsernameBtn" class="btn btn-primary">Continue</button>
+            </div>
+            
+            <div id="mainMenu" class="main-menu" style="display: none;">
+                <button id="createRoomBtn" class="btn btn-success">Create New Room</button>
+                <button id="joinRoomBtn" class="btn btn-primary">Join Room</button>
+            </div>
+            
+            <div id="createRoomModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h3>Create New Room</h3>
+                    <input type="text" id="roomNameInput" placeholder="Room Name" maxlength="30">
+                    <div class="modal-buttons">
+                        <button id="confirmCreateBtn" class="btn btn-success">Create</button>
+                        <button id="cancelCreateBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="joinRoomModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <h3>Join Room</h3>
+                    <input type="text" id="roomIdInput" placeholder="Enter Room ID" maxlength="20">
+                    <div class="modal-buttons">
+                        <button id="confirmJoinBtn" class="btn btn-primary">Join</button>
+                        <button id="cancelJoinBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/index.js"></script>
+</body>
+</html>
+
