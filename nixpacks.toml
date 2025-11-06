@@ -1,5 +1,5 @@
 [phases.setup]
-nixPkgs = ["openjdk17"]
+nixPkgs = ["maven", "openjdk17"]
 
 [phases.build]
 cmds = ["mvn clean package -DskipTests"]
